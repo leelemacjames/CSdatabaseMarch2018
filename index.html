@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IB CS Database Q&A - May 2018</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 6px;
+            margin: 0 30px;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .stats {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .question-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .question-number {
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .marks-badge {
+            background: #28a745;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .question-text {
+            font-size: 17px;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .context-box {
+            background: #fff3cd;
+            border-left: 3px solid #ffc107;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-size: 14px;
+            color: #856404;
+        }
+
+        .table-box {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 15px;
+            resize: vertical;
+            margin-top: 15px;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .mark-scheme {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .mark-scheme.show {
+            display: block;
+        }
+
+        .mark-scheme h3 {
+            color: #1976d2;
+            margin-bottom: 15px;
+            font-size: 17px;
+        }
+
+        .mark-scheme ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .mark-scheme li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .mark-scheme li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #2196f3;
+            font-weight: bold;
+        }
+
+        .example-answers {
+            background: #f1f8e9;
+            border-left: 4px solid #8bc34a;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .example-answers h4 {
+            color: #689f38;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .example-answer {
+            background: white;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+            gap: 10px;
+        }
+
+        .completion {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .completion h2 {
+            color: #667eea;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .diagram {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 5px;
+            text-align: center;
+            font-family: monospace;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 20px;
+            }
+            
+            .question-text {
+                font-size: 16px;
+            }
+
+            button {
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+
+            table {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 IB Computer Science Paper 2</h1>
+            <p>Option A: Databases | May 2018 | 45 marks total</p>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="content">
+            <div class="stats">
+                <div>
+                    <span class="stat-number" id="currentQ">1</span>
+                    <span class="stat-label">Current</span>
+                </div>
+                <div>
+                    <span class="stat-number" id="totalQ">14</span>
+                    <span class="stat-label">Total</span>
+                </div>
+                <div>
+                    <span class="stat-number" id="attempted">0</span>
+                    <span class="stat-label">Attempted</span>
+                </div>
+            </div>
+
+            <div id="questionContainer"></div>
+
+            <div class="navigation">
+                <button class="btn-secondary" id="prevBtn">← Previous</button>
+                <button class="btn-primary" id="nextBtn">Next →</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                number: "1a",
+                marks: 2,
+                question: "Construct the entity relationship diagram (ERD) that shows the relationship between the bank branch, the customers and their loans.",
+                context: "Galaxy Bank: Each branch has many customers and each customer may take out a number of loans.",
+                markScheme: [
+                    "Bank, Customers and Loan correctly positioned [1]",
+                    "For EACH 1 to n relationship / for 'has customers' and 'has loans' [1]",
+                    "Correct ERD notation showing Branch (1) → (N) Customers (1) → (N) Loans"
+                ],
+                examples: [],
+                diagram: true
+            },
+            {
+                number: "1b",
+                marks: 2,
+                question: "With reference to the table LOANS, state the output of the query: SELECT LOANS.Loan_ID, LOANS.Customer_ID, LOANS.Amount, LOANS.Type FROM LOANS WHERE (LOANS.Amount > 600000) AND ((LOANS.Type = 'Home') OR (LOANS.Type = 'Venture'));",
+                context: "LOANS table includes records like: XY080911 (500000, Home), RD050789 (430000000, Venture), RG903540 (231900000, Venture), XY348801 (800000, Home), ED569891 (230000, Education)",
+                markScheme: [
+                    "Award [1] for any two correct rows",
+                    "Award [2] for all three rows correct:",
+                    "RD050789, 987887982, 430000000, Venture",
+                    "RG903540, 124567552, 231900000, Venture",
+                    "XY348801, 648782904, 800000, Home"
+                ],
+                examples: []
+            },
+            {
+                number: "1c",
+                marks: 4,
+                question: "Identify the steps to create a query to find the names of customers whose account balance is greater than $300,000.",
+                context: "Two tables: ACCOUNTS (Acct_no, Customer_ID, Balance, Account_Type) and CUSTOMERS (Customer_ID, Family_Name, Zip_Code, Phone)",
+                markScheme: [
+                    "From the table CUSTOMERS, ACCOUNTS [1]",
+                    "Choose Family_name attribute [1]",
+                    "For a condition of Customer_ID matching in both tables [1]",
+                    "And satisfying condition of Balance > 300000 [1]",
+                    "SQL example: SELECT CUSTOMERS.Family_name FROM CUSTOMERS INNER JOIN ACCOUNTS ON CUSTOMERS.Customer_ID = ACCOUNTS.Customer_ID WHERE ACCOUNTS.Balance > 300000",
+                    "Note: SQL is not required"
+                ],
+                examples: []
+            },
+            {
+                number: "1d",
+                marks: 3,
+                question: "Explain how controlling access rights contributes to the security of the Galaxy Bank database.",
+                markScheme: [
+                    "Access control means different users have different levels of access to the database",
+                    "Customers will only access information they require for their transactions",
+                    "Other users such as DBA will have access to more of the database",
+                    "Ensuring sensitive information is secure from unauthorized access/editing",
+                    "Note: do not accept responses about how access rights are granted"
+                ],
+                examples: []
+            },
+            {
+                number: "1e",
+                marks: 3,
+                question: "Explain how row locking ensures the consistency of the data in the Galaxy Bank database.",
+                markScheme: [
+                    "Row locking prevents two or more database users from updating the same data at the same time",
+                    "When a row is locked, another database session cannot update that data until the lock is released",
+                    "This unlocks the data and allows other database users to update it",
+                    "If the whole database is locked, only one session can apply updates",
+                    "Locks are done using statements"
+                ],
+                examples: []
+            },
+            {
+                number: "2a",
+                marks: 2,
+                question: "Identify TWO types of update anomaly.",
+                context: "ShowTime theatre experiencing update anomalies causing incorrect booking information",
+                markScheme: [
+                    "Insertion",
+                    "Deletion",
+                    "Modification",
+                    "Lost update"
+                ],
+                examples: []
+            },
+            {
+                number: "2b",
+                marks: 4,
+                question: "Outline TWO methods of database recovery that can be used to restore the system.",
+                markScheme: [
+                    "System log: In event of disk crash, recovers past copy from archival storage [1+1]",
+                    "Reconstructs current state by redoing committed transactions up to failure time",
+                    "Deferred Update: No changes recorded in database while transaction runs [1+1]",
+                    "On commit, new data recorded in log file and flushed to disk",
+                    "New data then recorded in database itself",
+                    "On abort, do nothing (database unchanged)",
+                    "On restart, REDO the log",
+                    "Data not updated until after transaction commits fully",
+                    "Note: Do not accept generic backup responses, must be DBMS related"
+                ],
+                examples: []
+            },
+            {
+                number: "2c",
+                marks: 3,
+                question: "Identify THREE tasks that are carried out by the database administrator (DBA).",
+                markScheme: [
+                    "Authorizing/managing access to the database",
+                    "Coordinating and monitoring its use",
+                    "Capacity planning",
+                    "Routine backups to safeguard from data loss during crash",
+                    "Tried and tested strategies to recover database after crash",
+                    "Reinstallation/overwrite of data",
+                    "Manage security"
+                ],
+                examples: []
+            },
+            {
+                number: "2d",
+                marks: 3,
+                question: "Explain ONE way that the DBA at ShowTime can ensure the anonymity of customers is maintained.",
+                context: "Customers concerned about personal information (credit card, names, addresses) being shared",
+                markScheme: [
+                    "Important sensitive information like personal details should be separated",
+                    "Names, social security number and addresses should be separated",
+                    "A unique identifier should be assigned to each customer",
+                    "This identifier is then used to access booking details in ShowTime",
+                    "Note: No generic access rights issues like authorization",
+                    "Do not accept Encryption (too general, not specific to DBMS)"
+                ],
+                examples: []
+            },
+            {
+                number: "3a",
+                marks: 3,
+                question: "Explain ONE benefit of normalizing a database.",
+                markScheme: [
+                    "Normalization reduces chance of data redundancy occurring",
+                    "Because each data item only occurs in one location",
+                    "Therefore reduces possibility of update anomalies [cluster 1]",
+                    "More efficient use of memory [cluster 2]",
+                    "Normalization leads to smaller tables with less information per row",
+                    "This reduces input/output transfers",
+                    "CPU activities less likely to be suspended [cluster 3]",
+                    "Note: Do not award marks between clusters"
+                ],
+                examples: []
+            },
+            {
+                number: "3b",
+                marks: 3,
+                question: "Identify THREE ways that incorrect data could be prevented from being added into the School_phone_no field.",
+                context: "Music school database with phone numbers like 065544335",
+                markScheme: [
+                    "Use a text field with length of 9 characters (Accept limit check)",
+                    "Use input mask such as 000000000 to ensure only numbers entered",
+                    "Use validation rule to ensure first three entries can only be '065' (Accept format check)"
+                ],
+                examples: []
+            },
+            {
+                number: "3c",
+                marks: 2,
+                question: "Outline what would be necessary to make the unnormalized table conform to 1st Normal Form (1NF).",
+                context: "Table with Student_Choice (VIOLIN, PERCUSSION) and School_phone_no (065544335, 065544336) containing multiple values",
+                markScheme: [
+                    "Some values are not atomic in Student_Choice and School_phone_no fields [1]",
+                    "Repeat rows for students with multiple choices/phone numbers with one choice per row",
+                    "Each record must have a unique key",
+                    "For Student_Choice have three columns (Stud_Choice1, 2, 3) with null/default values OR two columns for School_phone_no [1]"
+                ],
+                examples: []
+            },
+            {
+                number: "3d",
+                marks: 8,
+                question: "Construct the 3rd Normal Form (3NF) of the unnormalized relation shown.",
+                context: "Unnormalized table: Student_ID, First_Name, Family_Name, Date_of_birth, Student_Choice, School, School_Post_Code, School_phone_no",
+                markScheme: [
+                    "THREE TABLE SOLUTION:",
+                    "STUDENT table: Award [1] for primary key Student_ID, [1] for attributes (First_Name, Family_Name, Date_of_birth)",
+                    "SCHOOL table: Award [1] for primary key (School_Name or SchoolID), [1] for attributes (School_Name, School_Post_code, School_phone_no)",
+                    "STUDENT_CHOICE table: Award [1] for primary key (user-defined or composite), [1] for attributes (Student_choice/Instrument choice)",
+                    "Award [1] for each foreign key up to [2 max]",
+                    "Example: STUDENT(Student_ID, First_Name, Family_Name, Date_of_Birth)",
+                    "SCHOOL(School_Name, School_PostCode, School_Phone_no)",
+                    "STUDENT_CHOICE(Choice_ID, Student_ID*, School_Name*, Choice)",
+                    "FOUR TABLE SOLUTION also acceptable with similar marking"
+                ],
+                examples: []
+            },
+            {
+                number: "3e",
+                marks: 3,
+                question: "Explain the difference between 2nd Normal Form (2NF) and 3rd Normal Form (3NF).",
+                markScheme: [
+                    "2NF allows non-prime attributes to be functionally dependent on non-prime attributes",
+                    "Which means there are transitive dependencies at 2NF",
+                    "3NF allows non-prime attributes to be functionally dependent only on primary/super key and is already in 2NF",
+                    "Therefore it is not possible for update anomalies to occur when database is in 3NF"
+                ],
+                examples: []
+            }
+        ];
+
+        let currentIndex = 0;
+        let answers = new Array(questions.length).fill('');
+        let showingMarkScheme = new Array(questions.length).fill(false);
+
+        function render() {
+            const q = questions[currentIndex];
+            let html = `
+                <div class="question-card">
+                    <div class="question-header">
+                        <span class="question-number">Question ${q.number}</span>
+                        <span class="marks-badge">${q.marks} marks</span>
+                    </div>
+                    <div class="question-text">${q.question}</div>
+            `;
+
+            if (q.context) {
+                html += `<div class="context-box"><strong>Context:</strong> ${q.context}</div>`;
+            }
+
+            if (q.diagram) {
+                html += `<div class="diagram">
+                    <p style="margin-bottom: 10px;"><em>Draw your ERD here on paper, then describe it in the text area below</em></p>
+                    <pre style="text-align: left; font-size: 12px;">
+Example format:
+Branch (1) ---[has]--- (N) Customers (1) ---[has]--- (N) Loans
+                    </pre>
+                </div>`;
+            }
+
+            html += `
+                    <textarea id="answer" placeholder="Type your answer here...">${answers[currentIndex]}</textarea>
+                    
+                    <div class="button-group">
+                        <button class="btn-primary" onclick="toggleMarkScheme()">
+                            ${showingMarkScheme[currentIndex] ? 'Hide' : 'Show'} Mark Scheme
+                        </button>
+                        <button class="btn-success" onclick="clearAnswer()">Clear</button>
+                    </div>
+
+                    <div class="mark-scheme ${showingMarkScheme[currentIndex] ? 'show' : ''}" id="markScheme">
+                        <h3>📋 Mark Scheme (${q.marks} marks)</h3>
+                        <ul>
+                            ${q.markScheme.map(item => `<li>${item}</li>`).join('')}
+                        </ul>
+            `;
+
+            if (q.examples && q.examples.length > 0) {
+                html += `
+                        <div class="example-answers">
+                            <h4>💡 Example Answers:</h4>
+                            ${q.examples.map(ex => `<div class="example-answer">${ex}</div>`).join('')}
+                        </div>
+                `;
+            }
+
+            html += `</div></div>`;
+
+            document.getElementById('questionContainer').innerHTML = html;
+            document.getElementById('answer').addEventListener('input', saveAnswer);
+            updateUI();
+        }
+
+        function saveAnswer() {
+            answers[currentIndex] = document.getElementById('answer').value;
+            updateUI();
+        }
+
+        function clearAnswer() {
+            document.getElementById('answer').value = '';
+            answers[currentIndex] = '';
+            updateUI();
+        }
+
+        function toggleMarkScheme() {
+            showingMarkScheme[currentIndex] = !showingMarkScheme[currentIndex];
+            render();
+        }
+
+        function updateUI() {
+            document.getElementById('currentQ').textContent = currentIndex + 1;
+            document.getElementById('totalQ').textContent = questions.length;
+            
+            const attempted = answers.filter(a => a.trim()).length;
+            document.getElementById('attempted').textContent = attempted;
+            
+            const progress = ((currentIndex + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+
+            document.getElementById('prevBtn').disabled = currentIndex === 0;
+            document.getElementById('nextBtn').textContent = 
+                currentIndex === questions.length - 1 ? 'Finish' : 'Next →';
+        }
+
+        document.getElementById('prevBtn').onclick = function() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                render();
+            }
+        };
+
+        document.getElementById('nextBtn').onclick = function() {
+            if (currentIndex < questions.length - 1) {
+                currentIndex++;
+                render();
+            } else {
+                showCompletion();
+            }
+        };
+
+        function showCompletion() {
+            const attempted = answers.filter(a => a.trim()).length;
+            const total = questions.reduce((sum, q) => sum + q.marks, 0);
+            
+            document.getElementById('questionContainer').innerHTML = `
+                <div class="completion">
+                    <h2>🎉 Practice Complete!</h2>
+                    <p style="font-size: 18px; margin: 20px 0;">
+                        <strong>Questions Attempted:</strong> ${attempted} / ${questions.length}
+                    </p>
+                    <p style="font-size: 18px;">
+                        <strong>Total Available Marks:</strong> ${total}
+                    </p>
+                    <p style="margin-top: 30px; color: #666;">
+                        Review your answers and the mark schemes to assess your understanding.
+                    </p>
+                    <button class="btn-primary" onclick="location.reload()" 
+                            style="margin-top: 20px; width: auto;">
+                        Start Over
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('progressFill').style.width = '100%';
+        }
+
+        render();
+    </script>
+</body>
+</html>
+
